@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050911">
+  <title>LAVAG AUTO TS — Sport Premium Car Wash</title>
+  <style>
+    :root {
+      --bg-0: #050911;
+      --bg-1: #0b1624;
+      --bg-2: #112438;
+      --glass: rgba(12, 24, 38, 0.72);
+      --line: rgba(56, 224, 242, 0.24);
+      --line-strong: rgba(56, 224, 242, 0.55);
+      --electric: #1688ee;
+      --aqua: #28d6e6;
+      --white: #f5fbff;
+      --muted: #a9c2d4;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --header-h: 74px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(900px 520px at 12% -5%, rgba(22, 136, 238, 0.28), transparent 60%),
+        radial-gradient(760px 480px at 90% 8%, rgba(40, 214, 230, 0.18), transparent 58%),
+        radial-gradient(700px 500px at 50% 100%, rgba(22, 136, 238, 0.14), transparent 65%),
+        var(--bg-0);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: var(--header-h);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-inline: clamp(14px, 4vw, 44px);
+      background: rgba(5, 9, 17, 0.45);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 224, 242, 0.12);
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .site-header.scrolled {
+      background: rgba(5, 9, 17, 0.92);
+      border-bottom-color: var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.04em; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--electric), var(--aqua));
+      color: #041420; font-weight: 900;
+      box-shadow: 0 8px 24px rgba(40, 214, 230, 0.28);
+    }
+    .nav { display: none; gap: 14px; font-size: 13.5px; color: var(--muted); }
+    .nav a:hover { color: var(--aqua); }
+    @media (min-width: 1020px) { .nav { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 16px; border-radius: var(--radius-sm);
+      border: 1px solid var(--line); background: var(--glass);
+      font-weight: 700; font-size: 13.5px; cursor: pointer;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--aqua); }
+    .btn.primary {
+      border: 0; color: #041420;
+      background: linear-gradient(115deg, var(--electric), var(--aqua));
+      box-shadow: 0 10px 26px rgba(22, 136, 238, 0.28);
+    }
+    .btn.small { min-height: 36px; padding: 6px 12px; font-size: 12.5px; }
+
+    /* Hero with rich background */
+    .hero {
+      position: relative;
+      min-height: 84vh;
+      display: grid;
+      align-items: center;
+      padding: calc(var(--header-h) + 36px) clamp(16px, 5vw, 64px) 54px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0; z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(5, 9, 17, 0.48) 0%, rgba(5, 9, 17, 0.92) 100%),
+        radial-gradient(circle at 75% 30%, rgba(40, 214, 230, 0.22), transparent 45%),
+        url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1600&q=75") center/cover no-repeat;
+    }
+    .mesh-glow {
+      position: absolute; inset: -15%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 38%, rgba(22, 136, 238, 0.24), transparent 36%),
+        radial-gradient(circle at 82% 62%, rgba(40, 214, 230, 0.2), transparent 40%);
+      filter: blur(36px);
+      animation: glowFloat 10s var(--ease) infinite alternate;
+    }
+    @keyframes glowFloat {
+      from { transform: translate3d(-1.5%, -1%, 0); }
+      to { transform: translate3d(1.5%, 1.5%, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .mesh-glow { animation: none; } }
+
+    .hero-box { max-width: 780px; }
+    .pill-top {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(8, 19, 31, 0.78); color: var(--aqua);
+      font-size: 13px; font-weight: 700;
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(34px, 6vw, 60px); line-height: 1.08; }
+    .hero p { color: #dcecf7; font-size: clamp(16px, 2vw, 20px); margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Layout */
+    .wrap { width: min(1200px, 100%); margin: 0 auto; padding: 54px clamp(16px, 4vw, 32px); }
+    .sec-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 22px; }
+    .sec-title h2 { margin: 0; font-size: clamp(24px, 3.4vw, 34px); }
+    .sec-title p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .card {
+      background: linear-gradient(160deg, rgba(17, 36, 56, 0.86), rgba(8, 17, 28, 0.94));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    /* Tabs & Pricing */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--glass); color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+    .tab.active { background: linear-gradient(115deg, var(--electric), var(--aqua)); color: #041420; border-color: transparent; }
+    .price-big { font-size: 22px; font-weight: 900; color: var(--aqua); margin: 8px 0 4px; }
+
+    /* Media showcase */
+    .media-card { overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--bg-1); }
+    .media-card img, .media-card video { width: 100%; height: 210px; object-fit: cover; display: block; background: #04080e; }
+    .media-body { padding: 12px 14px; }
+
+    /* Booking */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .field input, .field select {
+      min-height: 44px; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--line); background: rgba(5, 10, 18, 0.85);
+    }
+    .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin: 8px 0 14px; }
+    .slot {
+      padding: 9px 6px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+      background: var(--bg-1); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .slot.selected { background: var(--electric); border-color: var(--aqua); }
+    .slot:disabled { opacity: 0.32; cursor: not-allowed; text-decoration: line-through; }
+
+    /* QR Carte */
+    .qr-box {
+      display: grid; gap: 12px; justify-items: center; text-align: center;
+      padding: 18px; border-radius: var(--radius-md);
+      background: rgba(5, 10, 18, 0.75); border: 1px solid var(--line);
+    }
+    .qr-box canvas { border-radius: 14px; background: #fff; padding: 10px; }
+    .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+    .stamp {
+      aspect-ratio: 1 / 1; border-radius: 12px; border: 1px dashed var(--line);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    }
+    .stamp.done { border-style: solid; border-color: var(--aqua); background: rgba(40, 214, 230, 0.2); }
+
+    /* Social bar */
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .social-link {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--line);
+      background: rgba(8, 18, 30, 0.85); font-weight: 800;
+    }
+    .social-link:hover { border-color: var(--aqua); transform: translateY(-2px); }
+
+    /* Location & Hours */
+    .info-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .info-list li { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(56, 224, 242, 0.14); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid rgba(56, 224, 242, 0.14); text-align: start; white-space: nowrap; }
+    th { color: var(--aqua); }
+
+    .toast {
+      position: fixed; inset-block-end: 20px; inset-inline-start: 50%; transform: translateX(-50%);
+      z-index: 120; padding: 11px 18px; border-radius: var(--radius-sm);
+      background: var(--bg-2); border: 1px solid var(--aqua); font-weight: 700; font-size: 13.5px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px clamp(16px, 4vw, 44px);
+      text-align: center; color: var(--muted); font-size: 13px;
+      background: rgba(4, 8, 14, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="#top">
+      <span class="brand-badge">TS</span>
+      <span>LAVAG AUTO TS</span>
+    </a>
+    <nav class="nav">
+      <a href="#media">الصور والفيديوهات</a>
+      <a href="#prices">الأسعار</a>
+      <a href="#booking">حجز المكان</a>
+      <a href="#carte-qr">QR البطاقة</a>
+      <a href="#social">التواصل</a>
+      <a href="#location">الموقع والأوقات</a>
+      <a href="#admin">الإدارة</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn small" id="langToggle" type="button">FR / AR</button>
+      <a class="btn primary small" href="#booking">احجز مكانك</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="mesh-glow" aria-hidden="true"></div>
+    <div class="hero-box">
+      <span class="pill-top" id="prepPill">LAVAG AUTO TS · باب الزوار، الجزائر العاصمة</span>
+      <h1 id="heroTitle">عناية فائقة بسيارتك بأسلوب رياضي</h1>
+      <p id="heroSub">غسل يدوي احترافي، مكانا غسل مستقلان، بطاقة وفاء QR رقمية، والدفع نقداً داخل المحل فقط.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#booking">حجز المكان الآن</a>
+        <a class="btn" href="#carte-qr">فتح QR البطاقة (Carte)</a>
+        <a class="btn" href="#prices">استعراض الأسعار</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. خانة فيديوهات وصور الخدمات داخل المحل -->
+  <section class="wrap" id="media">
+    <div class="sec-title">
+      <div>
+        <h2>فيديوهات وصور الخدمات داخل المحل</h2>
+        <p>لقطات حية لعمليات الغسل، الرغوة الكثيفة، والتلميع الداخلي والخارجي.</p>
+      </div>
+      <div class="tabs" style="margin:0">
+        <button class="tab active" data-media-filter="all" type="button">الكل</button>
+        <button class="tab" data-media-filter="video" type="button">فيديوهات</button>
+        <button class="tab" data-media-filter="image" type="button">صور</button>
+      </div>
+    </div>
+    <div class="grid-3" id="mediaGrid">
+      <article class="media-card" data-type="video">
+        <video controls preload="metadata" poster="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=70">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-car-wash-with-foam-42937-large.mp4" type="video/mp4">
+        </video>
+        <div class="media-body">
+          <strong>رغوة Snow Foam الاحترافية</strong>
+          <div class="muted">فيديو داخل المحل — تغطية كاملة للهيكل.</div>
+        </div>
+      </article>
+      <article class="media-card" data-type="image">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=70" alt="غسل خارجي">
+        <div class="media-body">
+          <strong>الغسل الخارجي والتجفيف</strong>
+          <div class="muted">إزالة الأوساخ والرواسب دون خدوش.</div>
+        </div>
+      </article>
+      <article class="media-card" data-type="image">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=70" alt="عناية داخلية">
+        <div class="media-body">
+          <strong>تنظيف وتعقيم المقصورة</strong>
+          <div class="muted">عناية دقيقة بالمقاعد، التابلو، والزجاج.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. خانة الأسعار -->
+  <section class="wrap" id="prices">
+    <div class="sec-title">
+      <div>
+        <h2>الأسعار والباقات</h2>
+        <p>اختر فئة السيارة لمشاهدة الباقات (يمكن تحديث الأسعار والمدد فوراً من لوحة الإدارة).</p>
+      </div>
+    </div>
+    <div class="tabs" id="catTabs"></div>
+    <div class="grid-3" id="priceCards"></div>
+  </section>
+
+  <!-- 3. خانة حجز المكان -->
+  <section class="wrap" id="booking">
+    <div class="sec-title">
+      <div>
+        <h2>حجز المكان</h2>
+        <p>جدول مستقل لكل مكان غسل مع منع الحجز المزدوج — الطلب يبقى بانتظار موافقة الإدارة.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <form class="card" id="bookingForm">
+        <div class="field">
+          <label for="bName">الاسم الكامل</label>
+          <input id="bName" required placeholder="الاسم واللقب">
+        </div>
+        <div class="field">
+          <label for="bPhone">رقم الهاتف</label>
+          <input id="bPhone" required placeholder="+213 795 22 78 57">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="bBay">اختيار المكان</label>
+            <select id="bBay">
+              <option value="bay1">مكان الغسل 1</option>
+              <option value="bay2">مكان الغسل 2</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bDate">التاريخ</label>
+            <input type="date" id="bDate" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bCat">فئة السيارة</label>
+          <select id="bCat"></select>
+        </div>
+        <label class="muted" style="display:block;font-weight:700">الساعات المتاحة</label>
+        <div class="slots" id="slots"></div>
+        <button class="btn primary" type="submit">تأكيد إرسال طلب الحجز</button>
+      </form>
+
+      <div class="card">
+        <h3 style="margin-top:0">سجل الحجوزات</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الزبون</th><th>المكان</th><th>الموعد</th><th>الحالة</th></tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. QR Code الخاص بالدخول إلى Carte -->
+  <section class="wrap" id="carte-qr">
+    <div class="sec-title">
+      <div>
+        <h2>QR Code الخاص بـ Carte</h2>
+        <p>امسح الرمز أو افتح البطاقة مباشرة للدخول إلى بطاقة الزبون والوفاء (10 خانات: 30% عند 5، 50% عند 10).</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card qr-box">
+        <canvas id="carteQrCanvas" width="190" height="190" aria-label="QR Code الخاص ببطاقة Carte"></canvas>
+        <div style="font-weight:800" id="carteUrlText"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+          <button class="btn primary small" id="openCarteBtn" type="button">الدخول إلى Carte</button>
+          <button class="btn small" id="copyCarteBtn" type="button">نسخ رابط Carte</button>
+          <button class="btn small" id="requestVisitBtn" type="button">طلب تسجيل زيارة (للإدارة)</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong id="carteCycleTitle">بطاقة Carte — الدورة #1</strong>
+          <span class="muted" id="carteCount">0 / 10</span>
+        </div>
+        <div class="stamps" id="carteStamps"></div>
+        <p class="muted" style="margin-top:12px">يتم اعتماد الزيارة من طرف الإدارة داخل المحل لمنع التكرار أو التلاعب.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. خانة مواقع التواصل الاجتماعي ورقم الهاتف -->
+  <section class="wrap" id="social">
+    <div class="sec-title">
+      <div>
+        <h2>التواصل الاجتماعي والهاتف</h2>
+        <p>تواصل مباشرة مع فريق LAVAG AUTO TS عبر القنوات الرسمية.</p>
+      </div>
+    </div>
+    <div class="social-grid">
+      <a class="social-link" href="tel:+213795227857">📞 الهاتف: +213795227857</a>
+      <a class="social-link" href="https://wa.me/213795227857" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="social-link" href="https://www.tiktok.com/@lavageauto164" target="_blank" rel="noopener">🎵 TikTok</a>
+      <a class="social-link" href="https://www.instagram.com/lavageautots/" target="_blank" rel="noopener">📸 Instagram</a>
+    </div>
+  </section>
+
+  <!-- 6. خانة موقع المحل وأوقات العمل -->
+  <section class="wrap" id="location">
+    <div class="sec-title">
+      <div>
+        <h2>موقع المحل وأوقات العمل</h2>
+        <p>يسعدنا استقبالكم في باب الزوار مع الدفع نقداً داخل المحل فقط.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <ul class="info-list">
+          <li><span>الموقع</span><strong>باب الزوار، الجزائر العاصمة</strong></li>
+          <li><span>أوقات العمل</span><strong>السبت – الخميس: 08:00 – 19:00</strong></li>
+          <li><span>يوم العطلة</span><strong>قيد التحديد من الإدارة</strong></li>
+          <li><span>طريقة الدفع</span><strong>نقداً داخل المحل فقط</strong></li>
+        </ul>
+        <div style="margin-top:14px">
+          <a class="btn primary" href="https://maps.app.goo.gl/9DKMYDWrWDdBw1mC8" target="_blank" rel="noopener">فتح الموقع على Google Maps</a>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;min-height:240px">
+        <iframe
+          title="خريطة باب الزوار الجزائر العاصمة"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=3.165%2C36.702%2C3.215%2C36.736&layer=mapnik&marker=36.719%2C3.190"
+          style="width:100%;height:100%;min-height:240px;border:0"
+          loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- لوحة إدارة سريعة للأسعار وتأكيد Carte
